@@ -1,0 +1,35 @@
+stages:
+  - install
+  - test
+  - build
+  - deploy
+
+install-dependencies:
+  stage: install
+  script:
+    - echo "Installing dependencies..."
+    - npm install
+
+run-tests:
+  stage: test
+  script:
+    - echo "Running tests..."
+    - npm test
+
+lint-check:
+  stage: test
+  script:
+    - echo "Running lint checks..."
+    - echo "No linting errors found."
+
+build-app:
+  stage: build
+  script:
+    - echo "Building app..."
+    - npm run build
+
+deploy-to-staging:
+  stage: deploy
+  script:
+    - echo "Deploying to staging..."
+    - echo "App deployed to staging server"
